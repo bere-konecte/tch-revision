@@ -91,7 +91,7 @@ if(rl){const pag=d=>{const x0=parseFloat(getComputedStyle(tk).paddingLeft),X=$$(
  addEventListener('pointerup',fin);addEventListener('pointercancel',fin);tk.addEventListener('wheel',()=>cancelAnimationFrame(raf),{passive:true});
  tk.addEventListener('click',e=>{if(mov){e.preventDefault();e.stopPropagation();mov=0}},true)}
 mide();
-const hvl=$('.hv'),hhl=$('.hh'),mt=$('.mt'),pz=$('.pz'),co=$('.pz .co'),ets=$$('.et li'),trz=$$('.dw path').map(e=>{e.a=+e.dataset.a;e.b=+e.dataset.b;return e});
+const hvl=$('.hv'),hhl=$('.hh'),mt=$('.mt'),pz=$('.pz'),co=$('.pz .cc'),pr=$('.pz .pr'),ets=$$('.et li'),trz=$$('.dw path').map(e=>{e.a=+e.dataset.a;e.b=+e.dataset.b;return e});
 const par=$$('[data-p]'),bgs=$$('.bd>.bg'),wrs=$$('[data-wr]:not(.step)'),hd=$('.hd'),dark=$$('[data-dark]');let last=scrollY,cur=scrollY;
 const words=(el,k)=>{const w=$$(`[data-l=${D.lang}] .w`,el);w.forEach((x,i)=>x.classList.toggle('on',i<k*w.length))};
 function upd(){const y=cur,vh=innerHeight;
@@ -99,7 +99,7 @@ function upd(){const y=cur,vh=innerHeight;
   const a=$('.step',hero);if(open)a.style.opacity=1-st(p,.5,1)}
  if(hvl){const m=vh*.74,a=hvl.parentNode.getBoundingClientRect(),b=rl.getBoundingClientRect().top;hvl.style.setProperty('--k',st(m-a.top,0,a.height));hhl.style.setProperty('--k1',st(m-b,0,84));hhl.style.setProperty('--k2',st(m-b,84,vh*.62))}
  if(mt){const p=st(y,mt.offsetTop,mt.offsetTop+mt.offsetHeight-vh),S=mt.style;S.setProperty('--p',p);S.setProperty('--d',st(p,.1,.72));S.setProperty('--n',st(p,.74,1));const m=440+p*750;$('.sun b').textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60|0).padStart(2,'0')}
- if(pz){const p=calm?1:st(y,pz.offsetTop-vh*.35,pz.offsetTop+pz.offsetHeight-vh*1.15);if(p!=pz.last){pz.last=p;trz.forEach(e=>{const k=st(p,e.a,e.b);if(k!=e.k){e.k=k;e.style.strokeDashoffset=1-k;e.style.opacity=k?1:0}});const c=st(p,.78,.95);co.style.clipPath=`inset(${(1-c)*100}% 0 0 0)`;const n=p<.17?0:p<.5?1:p<.78?2:3;ets.forEach((e,i)=>e.classList.toggle('on',i==n))}}
+ if(pz){const p=calm?1:st(y,pz.offsetTop-vh*.35,pz.offsetTop+pz.offsetHeight-vh*1.15);if(p!=pz.last){pz.last=p;trz.forEach(e=>{const k=st(p*1.36,e.a,e.b);if(k!=e.k){e.k=k;e.style.strokeDashoffset=1-k;e.style.opacity=k?1:0}});const c=st(p,.83,.96);pr.style.clipPath=`inset(0 ${(1-st(p,.6,.72))*100}% 0 0)`;co.style.clipPath=`inset(${(1-c)*100}% 0 0 0)`;const n=p<.13?0:p<.37?1:p<.6?2:p<.83?3:4;ets.forEach((e,i)=>e.classList.toggle('on',i==n))}}
  if(!calm){if(fine)par.forEach(e=>{const r=e.parentNode.getBoundingClientRect(),q=e.getBoundingClientRect();if(q.bottom>-300&&q.top<vh+300){const c=e.offsetTop+e.offsetHeight/2+r.top;e.style.transform=`translate3d(0,${((c-vh/2)*e.dataset.p).toFixed(1)}px,0)`}});
   bgs.forEach(e=>{const r=e.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<vh)e.style.transform=`translate3d(0,${(-r.top*.09).toFixed(1)}px,0)`})}
  wrs.forEach(e=>{const r=e.getBoundingClientRect();words(e,st(vh*.86-r.top,0,vh*.42+r.height*.5))});
@@ -136,4 +136,4 @@ $$('form.fm').forEach(f=>f.onsubmit=e=>{e.preventDefault();const d=new FormData(
 /* último renglón nunca con una sola palabra */
 function fit(){}
 $$('p [data-l],h1 [data-l],h2 [data-l],p[data-l]').forEach(s=>{if(s.children.length)return;const w=s.textContent.trim().split(' ');if(w.length>7){const t=w.splice(-3).join('\u00a0').replace(/-/g,'\u2011');s.textContent=w.join(' ')+' '+t}});
-let l='es';try{l=localStorage.tchl||'es'}catch(e){}lang(new URLSearchParams(location.search).get('l')||l);upd();loop();
+lang(D.lang);upd();loop();
