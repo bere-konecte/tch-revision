@@ -3,3 +3,4 @@
 .i3v::after{height:180px;background:linear-gradient(transparent,rgba(0,0,0,.62))}
 .i3 .firma p{font-size:16px;margin-top:8px;max-width:22em;text-wrap:balance}.i3 .firma .fi3{margin-top:26px}
 .i3+.ce{padding-top:var(--aire)}
+@media(max-width:820px){.i3v .i3c,.i3v .i3r{transition:opacity .3s,visibility 0s}.i3v.fv2 .i3c,.i3v.fv2 .i3r{opacity:0;pointer-events:none}}

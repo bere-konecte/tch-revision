@@ -247,3 +247,18 @@ main h1,.st,.ce h2,.u1 h2,.u4 h2,.fch h1{font-size:var(--tg);line-height:1.3;let
 /* estudio: un plano del despacho, no una casa que parezca la oficina */
 .les{margin-top:14px;max-width:31em;text-wrap:balance}.ples{padding-bottom:var(--aire)}.ples .mk,.ples .rf{width:min(56vw,900px);margin-inline:auto}.ples .mk{aspect-ratio:1443/924}.ples img{mix-blend-mode:multiply;object-fit:contain}
 @media(max-width:820px){.ples .mk,.ples .rf{width:100%}}
+/* plano que se dibuja solo: una pantalla, sin scroll largo */
+.pz2{padding-block:clamp(72px,8vw,140px) clamp(84px,8vw,140px)}.pz2 .g{align-items:center}.pt2{grid-column:1/5}.pt2 h2{font-size:var(--tg);line-height:1.3;letter-spacing:-.012em;margin-bottom:8px}.pt2 p{max-width:21em;text-wrap:balance}.pt2 h2+p{color:var(--mut)}
+.pzb{display:flex;gap:22px;margin-top:22px}.pzb button{color:var(--mut)}.pzb button::after{opacity:0}.pzb button[aria-pressed=true]{color:var(--ink)}.pzb button[aria-pressed=true]::after{opacity:1}
+.pz2 .dw{grid-column:5/13;width:min(100%,calc((100svh - 190px)*1.565));justify-self:end}.pz2 .co{clip-path:inset(0);transition:clip-path 1.3s cubic-bezier(.65,0,.35,1)}.pz2:not(.v1) .co.pr{clip-path:inset(0 100% 0 0)}.pz2:not(.v2) .co.cc{clip-path:inset(100% 0 0 0)}
+@media(max-width:820px){.pt2,.pz2 .dw{grid-column:1/-1;width:100%}.pz2 .g{row-gap:36px}}
+@media(prefers-reduced-motion:reduce){.pz2 .co{transition:none}}
+.tr3 a:first-child .mk img{object-position:60% 50%}.en4 li:nth-child(1) .mk img{object-position:45% 50%}
+.pj[href*="concrete-house"] .pl img:first-child{object-position:85% 50%}
+/* El proyecto: ficha y explicación */
+.ipr{padding-block:clamp(72px,8vw,140px)}.ipf{grid-column:1/5}.ipf h2{font-size:var(--tg);line-height:1.3;letter-spacing:-.012em;margin-bottom:22px}.ipf dl{margin:0;display:grid;gap:12px;max-width:22em}.ipf dl>div{display:grid;grid-template-columns:6.5em 1fr;gap:12px}.ipf dt{color:var(--mut)}.ipf dd{margin:0;text-wrap:balance}
+.ipt{grid-column:6/13;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,72px);row-gap:clamp(36px,3.6vw,60px)}.ipt h3{margin-bottom:6px}.ipt p{color:var(--mut);max-width:28em;text-wrap:pretty}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.1vw,18px)}.tri.t2{grid-template-columns:1fr 1fr}.tri .mk{aspect-ratio:4/5}
+.ipr+.wrap.end,.ipr+.col1{margin-top:0}
+@media(max-width:820px){.ipf,.ipt{grid-column:1/-1}.ipt{grid-template-columns:1fr;margin-top:44px;row-gap:28px}.tri,.tri.t2{grid-template-columns:1fr;row-gap:36px}}
+.lzp{padding-bottom:0}.ipr+.wrap.end{padding-top:0}

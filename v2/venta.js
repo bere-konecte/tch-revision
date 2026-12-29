@@ -30,3 +30,16 @@ $$('.wa a').forEach(a=>{const en=D.lang=='en',m=()=>{const o=fv&&fv.isConnected?
 $$('p>[data-l],li>[data-l],dd>[data-l],summary>[data-l],h3>[data-l],.jx [data-l]').forEach(s=>{if(s.children.length)return;const w=s.textContent.trim().split(' ');if(w.length>3&&!/\u00a0\S+\u00a0\S+$/.test(s.textContent)){const q=w.splice(-3).join('\u00a0');s.textContent=w.join(' ')+' '+q}});
 /* por dónde empezar: la foto acompaña a la opción */
 $$('.en4 li').forEach((l,i,a)=>['mouseenter','focusin'].forEach(n=>l.addEventListener(n,()=>a.forEach(x=>x.classList.toggle('on',x==l)))));
+/* plano de Residencia PA: se dibuja solo una vez al llegar; los botones comparan plano y casa */
+$$('.pz2').forEach(z=>{const L=$$('.dw path',z),B2=$$('.pzb button',z),im=$$('.co img',z),T=3700;let id=0,ts=[],ya=0;
+ const li=p=>L.forEach(e=>{const a=+e.dataset.a,b=+e.dataset.b,q=Math.min(1,Math.max(0,(p*(mx+.16)-a)/(b-a+.16))),k=q*q*(3-2*q);e.style.strokeDashoffset=1-k;e.style.opacity=k?1:0}),mx=Math.max(...L.map(e=>+e.dataset.b));
+ const ve=v=>{z.classList.add('v1');z.classList.toggle('v2',!!v);B2.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))};
+ const fin=()=>{ya=1;cancelAnimationFrame(id);ts.forEach(clearTimeout);li(1)};
+ B2.forEach(b=>b.onclick=()=>{fin();ve(+b.dataset.v)});
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){fin();ve(1);return}
+ li(0);B2.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==0));
+ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();im.forEach(i=>i.loading='eager')}},{rootMargin:'100% 0px'}).observe(z);
+ new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting||ya)return;o.disconnect();let t0;const f=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/T);li(.35*p+.65*(.5-Math.cos(Math.PI*p)/2));if(p<1)id=requestAnimationFrame(f)};id=requestAnimationFrame(f);
+  ts=[setTimeout(()=>ve(0),T-350),setTimeout(()=>ve(1),T+950)]},{threshold:.5}).observe($('.dw',z))});
+/* celular: el rótulo de la portada se aparta mientras pasan los textos de los socios */
+{const f=$('.i3 .firma'),v=$('.i3v');if(f&&v&&'IntersectionObserver' in window)new IntersectionObserver(e=>v.classList.toggle('fv2',e[0].isIntersecting),{rootMargin:'0px 0px -5% 0px'}).observe(f)}
