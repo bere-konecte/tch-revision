@@ -30,6 +30,13 @@ $$('.wa a').forEach(a=>{const en=D.lang=='en',m=()=>{const o=fv&&fv.isConnected?
 $$('p>[data-l],li>[data-l],dd>[data-l],summary>[data-l],h3>[data-l],.jx [data-l]').forEach(s=>{if(s.children.length)return;const w=s.textContent.trim().split(' ');if(w.length>3&&!/\u00a0\S+\u00a0\S+$/.test(s.textContent)){const q=w.splice(-3).join('\u00a0');s.textContent=w.join(' ')+' '+q}});
 /* por dónde empezar: la foto acompaña a la opción */
 $$('.en4 li').forEach((l,i,a)=>['mouseenter','focusin'].forEach(n=>l.addEventListener(n,()=>a.forEach(x=>x.classList.toggle('on',x==l)))));
+// servicios: cambia solo cada 3 s mientras se ve; se detiene con el cursor o el teclado encima
+{const u=document.querySelector('.svb ul');if(u&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const L=[...u.children];let v=0,h=0,f=0,t;
+const go=()=>{clearInterval(t);if(v&&!h&&!f&&!document.hidden&&innerWidth>820)t=setInterval(()=>{const i=L.findIndex(x=>x.classList.contains('on')),n=(i+1)%L.length;L.forEach((x,j)=>x.classList.toggle('on',j==n))},3000)};
+L.forEach(l=>{l.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'){h=1;go()}});l.addEventListener('pointerleave',()=>{h=0;go()})});
+u.addEventListener('focusin',e=>{f=e.target.matches(':focus-visible');go()});u.addEventListener('focusout',()=>{f=0;go()});
+new IntersectionObserver(e=>{v=e[0].isIntersecting;if(v)u.querySelectorAll('img').forEach(m=>m.loading='eager');go()},{threshold:.35}).observe(u);
+document.addEventListener('visibilitychange',go);addEventListener('resize',go)}}
 /* plano de Residencia PA: se dibuja solo una vez al llegar; los botones comparan plano y casa */
 $$('.pz2').forEach(z=>{const L=$$('.dw path',z),B2=$$('.pzb button',z),im=$$('.co img',z),T=3700;let id=0,ts=[],ya=0;
  const li=p=>L.forEach(e=>{const a=+e.dataset.a,b=+e.dataset.b,q=Math.min(1,Math.max(0,(p*(mx+.16)-a)/(b-a+.16))),k=q*q*(3-2*q);e.style.strokeDashoffset=1-k;e.style.opacity=k?1:0}),mx=Math.max(...L.map(e=>+e.dataset.b));
