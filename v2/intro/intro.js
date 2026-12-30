@@ -72,7 +72,7 @@ const DI=s.dataset.directo!==undefined;if(DI)pide('previa','previa',0,2500);pide
 mide();addEventListener('resize',()=>{const a=W,b=H;if(v.clientWidth==a&&v.clientHeight==b)return;mide();pinta(Math.min(t,FIN))});document.fonts&&document.fonts.ready.then(()=>{mide();if(fin)pinta(FIN)});
 s.querySelector('.i3s').onclick=salta;s.querySelector('.i3r').onclick=()=>{scrollTo(0,0);corre()};addEventListener('keydown',k=>{if(k.key=='Escape')salta()});
 let visto=false;try{visto=sessionStorage.i3&&(performance.getEntriesByType('navigation')[0]||{}).type!='reload'}catch(_){}
-if(quieto||visto||location.hash||s.dataset.directo!==undefined){t=FIN;fin=true;pinta(FIN);abre()}else{scrollTo(0,0);corre()}
+if(quieto||visto||location.hash||(DI&&s.dataset.directo!='auto')){t=FIN;fin=true;pinta(FIN);abre()}else{scrollTo(0,0);corre()}
 /* al bajar: la casa se queda, el título se va, cae la tarde y los textos pasan encima */
 const no=s.querySelector('.i3n8c'),pies=s.querySelectorAll('.i3c,.i3r');let pend=0;
 const baja=()=>{pend=0;const y=scrollY,b=ch.offsetTop+ch.offsetHeight;if(y>s.offsetHeight)return;const k=on(y,b*.45,b*.45+H*.5);no.style.opacity=k;no.style.visibility=k?'visible':'hidden';if(B.classList.contains('i3on'))return;ch.style.opacity=y>4?1-u(y,b*.2,b*.75):'';pies.forEach(p=>{p.style.opacity=y>4?1-(DI?u(y,H*.02,H*.18):u(y,H*.1,H*.4)):'';p.style.pointerEvents=y>H*.3?'none':''})};
