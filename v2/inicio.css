@@ -23,7 +23,7 @@
 @media(max-width:820px){.ini3{--aire:120px}.ini3 .i3 .ch{top:calc(var(--h) + 20px)}.ini3 .i3 .ch h1{max-width:none}.ini3 .i3 .cs2{margin-top:12px}.vd3 li{display:block}.vd3 p{margin-top:10px}}
 .mun3 .tr3 a:nth-child(3) .mk img{object-position:36% 50%}
 /* títulos de sección de la v3, todos iguales */
-.ini3{--th:clamp(25px,2.2vw,44px)}.ini3 .fr4 h2,.ini3 .mun3 .ce h2,.ini3 .u4 h2,.ini3 .u5 h2,.ini3 .ce h2{font-size:var(--th);line-height:1.18;letter-spacing:-.02em}.ini3 .i3 .ch h1{font-size:clamp(28px,2.75vw,54px);line-height:1.12;max-width:15.5em}
+.ini3{--th:clamp(25px,2.2vw,56px)}.ini3 .fr4 h2,.ini3 .mun3 .ce h2,.ini3 .u4 h2,.ini3 .u5 h2,.ini3 .ce h2{font-size:var(--th);line-height:1.18;letter-spacing:-.02em}.ini3 .i3 .ch h1{font-size:clamp(28px,2.75vw,70px);line-height:1.12;max-width:15.5em}
 @media(min-width:821px){.ini3 .i3v,.ini3 .i3h{min-height:660px}.ini3 .i3t{margin-top:min(-100svh,-660px)}}
 @media(min-width:821px) and (max-height:800px){.ini3 .i3 .ch{top:calc(var(--h) + 16px)}.ini3 .i3 .cd{margin-top:16px}}
 /* los valores hablan solos: el título queda para lectores de pantalla y buscadores */
@@ -118,3 +118,7 @@
 .s5>h2{text-align:center;margin-bottom:clamp(14px,1.6vw,30px)}.s5l{margin-top:clamp(20px,2.4vw,44px)}
 @media(min-width:821px){.sv5{grid-template-columns:minmax(0,48vw) 21.5em;justify-content:center;column-gap:clamp(28px,3.4vw,72px);font-size:var(--tb)}.sv5:nth-of-type(odd){grid-template-columns:21.5em minmax(0,48vw)}
 .sv5:nth-of-type(odd) canvas,.sv5:nth-of-type(even) .sv5t{grid-column:2}.sv5:nth-of-type(even) canvas,.sv5:nth-of-type(odd) .sv5t{grid-column:1}}
+/* portada: si la pantalla es ancha y bajita, crece lo necesario (--ih lo calcula intro.js) */
+.ini3{--mh:560px}@media(min-width:821px){.ini3{--mh:560px}}
+.ini3 .i3v,.ini3 .i3h{height:max(100svh,var(--ih,0px),var(--mh));min-height:0}.ini3 .i3t{margin-top:calc(-1*max(100svh,var(--ih,0px),var(--mh)))}.ini3 .i3v{top:min(0px,calc(100svh - max(var(--ih,0px),var(--mh))))}
+@media(min-width:821px) and (max-height:700px){.ini3 .i3 .ch{top:calc(var(--h) + 4px)}.sv3 a{padding:5px 0 6px}.svb3>a{margin-top:12px;padding-block:9px 10px}.ini3 .i3 .cs2{margin-top:12px}}

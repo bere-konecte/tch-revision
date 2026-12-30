@@ -12,10 +12,19 @@ const SI=[[-700,470],[-260,452],...C.sierra,[2760,372],[3200,430]];SI.t=largo(SI
 /* la pendiente, en curva suave */
 {const P=C.pendiente,o=[];for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],d=P[i+2]||c;for(let j=0;j<12;j++){const t=j/12,f=n=>.5*(2*b[n]+(c[n]-a[n])*t+(2*a[n]-5*b[n]+4*c[n]-d[n])*t*t+(3*b[n]-a[n]-3*c[n]+d[n])*t*t*t);o.push([f(0),f(1)])}}o.push(P[P.length-1]);C.pendiente=o}
 C.pendiente.t=largo(C.pendiente);
-function mide(){W=v.clientWidth;H=v.clientHeight;D=Math.min(devicePixelRatio||1,2.5,Math.sqrt(6.5e6/(W*H)));cv.width=W*D;cv.height=H*D;
+/* v3: hasta dónde baja cada texto y qué tan alto llega la sierra justo debajo de él */
+const libra=(k,cx)=>{const g=Math.max(18,k*34),y=n=>{let q=0;while(n&&n!==ch.offsetParent){q+=n.offsetTop;n=n.offsetParent}return q};let r=-1e9;
+ ch.querySelectorAll('h1,.cs2 p,.sv3,.svb3>a').forEach(n=>{if(!n.offsetHeight)return;const R=document.createRange();R.selectNodeContents(n);const c=n.matches('.sv3,a')?n.getBoundingClientRect():R.getBoundingClientRect(),a=(c.left-W/2)/k+cx-30,b=(c.right-W/2)/k+cx+30;let m=1e9;
+  for(let i=1;i<SI.length;i++){const[p,q]=[SI[i-1],SI[i]];if(q[0]<a||p[0]>b)continue;const f=X=>p[1]+(q[1]-p[1])*Math.min(1,Math.max(0,(X-p[0])/((q[0]-p[0])||1)));m=Math.min(m,f(a),f(b))}
+  r=Math.max(r,y(n)+n.offsetHeight+g-m*k)});return r};
+let VH=0;
+function mide(){VH=document.documentElement.clientHeight;if(DI)s.style.removeProperty('--ih');W=v.clientWidth;H=v.clientHeight;
  const y0=ch.offsetTop+ch.offsetHeight+Math.max(14,H*.025);
- let k=Math.max(W/2500,(H-y0)/1121);if(mov&&s.dataset.directo!==undefined)k=Math.max(k,W/1236);const ty=Math.max(H-1406*k,Math.min(y0-285*k,H-1075*k)),m=W/k/2,DM=mov&&s.dataset.directo!==undefined;
- F={k,cx:DM?Math.max(560+m,Math.min(1800-m,1190)):Math.max(m,Math.min(2500-m,mov?1190:1250)),ty};
+ let k=Math.max(W/2500,(H-y0)/1121);if(mov&&s.dataset.directo!==undefined)k=Math.max(k,W/1236);let ty=Math.max(H-1406*k,Math.min(y0-285*k,H-1075*k)),m=W/k/2,DM=mov&&s.dataset.directo!==undefined;
+ const cx=DM?Math.max(560+m,Math.min(1800-m,1190)):Math.max(m,Math.min(2500-m,mov?1190:1250));
+ /* si no caben texto y casa, la portada crece: el texto nunca queda sobre la montaña */
+ if(DI){ty=Math.max(ty,libra(k,cx));const h=Math.ceil(ty+1075*k);if(h>H){s.style.setProperty('--ih',h+'px');H=v.clientHeight}ty=Math.max(ty,H-1406*k)}
+ F={k,cx,ty};D=Math.min(devicePixelRatio||1,2.5,Math.sqrt(6.5e6/(W*H)));cv.width=W*D;cv.height=H*D;
  for(const n in IM)IM[n].i.style.width=IM[n].w*k+'px';
  Q0=W<700?.58:W<1100?.42:.32;
  const tz=s.querySelector('.i3n8');if(tz)tz.style.cssText+=`;left:${W/2-F.cx*k}px;top:${ty}px;width:${2500*k}px;height:${1406*k}px`}
@@ -69,13 +78,15 @@ function salta(){if(!B.classList.contains('i3on'))return;cancelAnimationFrame(ra
 function corre(){fin=false;t=0;t00=ant=performance.now();B.classList.add('i3on');cancelAnimationFrame(raf);raf=requestAnimationFrame(paso)}
 /* v3: una versión ligera de la foto aparece al instante mientras llega la grande */
 const DI=s.dataset.directo!==undefined;if(DI)pide('previa','previa',0,2500);pide('piedra','piedra',0,2500);pide('casa','casa',0,2500);mov?pide('p','paisaje-m',560,1240):pide('p','paisaje',0,2500);
-mide();addEventListener('resize',()=>{const a=W,b=H;if(v.clientWidth==a&&v.clientHeight==b)return;mide();pinta(Math.min(t,FIN))});document.fonts&&document.fonts.ready.then(()=>{mide();if(fin)pinta(FIN)});
+mide();addEventListener('resize',()=>{const a=W,b=H;if(v.clientWidth==a&&v.clientHeight==b&&(!DI||document.documentElement.clientHeight==VH))return;mide();pinta(Math.min(t,FIN))});document.fonts&&document.fonts.ready.then(()=>{mide();if(fin)pinta(FIN)});
 s.querySelector('.i3s').onclick=salta;s.querySelector('.i3r').onclick=()=>{scrollTo(0,0);corre()};addEventListener('keydown',k=>{if(k.key=='Escape')salta()});
 let visto=false;try{visto=sessionStorage.i3&&(performance.getEntriesByType('navigation')[0]||{}).type!='reload'}catch(_){}
 if(quieto||visto||location.hash||(DI&&s.dataset.directo!='auto')){t=FIN;fin=true;pinta(FIN);abre()}else{scrollTo(0,0);corre()}
 /* al bajar: la casa se queda, el título se va, cae la tarde y los textos pasan encima */
-const no=s.querySelector('.i3n8c'),pies=s.querySelectorAll('.i3c,.i3r');let pend=0;
-const baja=()=>{pend=0;const y=scrollY,b=ch.offsetTop+ch.offsetHeight;if(y>s.offsetHeight)return;const k=on(y,b*.45,b*.45+H*.5);no.style.opacity=k;no.style.visibility=k?'visible':'hidden';if(B.classList.contains('i3on'))return;ch.style.opacity=y>4?1-u(y,b*.2,b*.75):'';pies.forEach(p=>{p.style.opacity=y>4?1-(DI?u(y,H*.02,H*.18):u(y,H*.1,H*.4)):'';p.style.pointerEvents=y>H*.3?'none':''})};
+const no=s.querySelector('.i3n8c'),hd=document.querySelector('.hd'),pies=s.querySelectorAll('.i3c,.i3r');let pend=0;
+const baja=()=>{pend=0;const y=scrollY,b=ch.offsetTop+ch.offsetHeight;if(y>s.offsetHeight)return;const ex=DI?Math.max(0,H-VH):0,k=on(y,ex+b*.45,ex+b*.45+H*.5);no.style.opacity=k;no.style.visibility=k?'visible':'hidden';if(B.classList.contains('i3on'))return;ch.style.opacity=y>4?1-u(y,b*.2,b*.75):'';
+ /* el texto se desvanece justo antes de tocar el menú */
+ if(DI){const c=y+hd.offsetHeight*.86-ch.offsetTop,g=y>1&&c>-16?`linear-gradient(transparent ${c}px,#000 ${c+16}px)`:'';ch.style.webkitMaskImage=g;ch.style.maskImage=g}pies.forEach(p=>{p.style.opacity=y>4?1-(DI?u(y,ex+H*.02,ex+H*.18):u(y,H*.1,H*.4)):'';p.style.pointerEvents=y>ex+H*.3?'none':''})};
 if(no){addEventListener('scroll',()=>{pend=pend||requestAnimationFrame(baja)},{passive:true});baja()}
 window.I3={ver:q=>{cancelAnimationFrame(raf);t=q;pinta(q);fr.forEach((p,i)=>p.classList.toggle('on',q>FR[i][0]&&q<FR[i][1]));B.classList.toggle('i3on',q<=ABRE)}};
 })();

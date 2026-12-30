@@ -302,5 +302,8 @@ main h1,.st,.ce h2,.u1 h2,.u4 h2,.fch h1{font-size:var(--tg);line-height:1.3;let
 .svb .ot4 .lk::after{left:50%;transform:translateX(-50%)}.en4.svb .dsv{margin-top:80px}}
 
 /* letra que crece con la pantalla (30 dic 2026): antes los párrafos eran 15px fijos y se perdían en monitores grandes. Gris un poco más oscuro */
-:root{--mut:rgba(0,0,0,.66);--tb:15px;--tq:14px;--ts:13px;--tc:12px}
-@media(min-width:821px){:root{--tb:clamp(16px,.42vw + 9.95px,21px);--tq:clamp(15px,.38vw + 9.5px,19px);--ts:clamp(14px,.27vw + 10.1px,17px);--tc:clamp(13px,.25vw + 9.4px,16px);--tm:clamp(17px,.42vw + 11.45px,23px);--tg:clamp(20px,.8vw + 9.5px,30px)}}
+:root{--mut:rgba(0,0,0,.66);--tb:16px;--tq:15px;--ts:14px;--tc:13px}
+@media(min-width:821px){:root{--tb:clamp(16px,.84vw + 3.9px,26px);--tq:clamp(15px,.79vw + 3.6px,24px);--ts:clamp(14px,.74vw + 3.3px,22.5px);--tc:clamp(13px,.68vw + 3.2px,21px);--tm:clamp(17px,.92vw + 4.3px,28px);--tg:clamp(20px,1.1vw + 5.2px,34px)}}
+/* logo: crece con la pantalla igual que la letra y cabe en celulares angostos */
+@media(min-width:1441px){.hd .logo{width:clamp(186px,12.92vw,320px)}}
+@media(max-width:374px){.hd .logo{width:150px}}
