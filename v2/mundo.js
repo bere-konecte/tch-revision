@@ -4,7 +4,7 @@ const v3=(a,b)=>[Math.cos(b*R)*Math.sin(a*R),Math.sin(b*R),Math.cos(b*R)*Math.co
 /* mientras gira se dibuja una versión ligera (la vista no nota la diferencia); al detenerse, todo el detalle */
 const VL=V.map(L=>L.filter(v=>v.length>24).map(v=>{const n=v.length/3,o=[];for(let i=0;i<n;i+=n>60?3:2)o.push(v[i*3],v[i*3+1],v[i*3+2]);return new Float32Array(o)}));
 const P=B.map(b=>({lo:+b.dataset.lo,la:+b.dataset.la,v:v3(+b.dataset.lo,+b.dataset.la),n:b.querySelector('span').textContent}));
-let W,q,r,lo=20,la=12,ac=-1,an=-1,raf=0,g=null,sol=null,ve=false,tm=0,arr=null;
+let W,q,r,lo=20,la=12,ac=-1,an=-1,raf=0,g=null,ve=false,tm=0,arr=null;
 const gira=(p,c1,s1,c2,s2)=>{const X=p[0]*c1-p[2]*s1,Z=p[0]*s1+p[2]*c1;return[X,p[1]*c2-Z*s2,p[1]*s2+Z*c2]};
 function mide(){W=cv.clientWidth;q=Math.min(devicePixelRatio||1,2);cv.width=cv.height=W*q;r=W/2-2;pinta()}
 function pinta(){if(!W)return;const c1=Math.cos(lo*R),s1=Math.sin(lo*R),c2=Math.cos(la*R),s2=Math.sin(la*R),m=W/2;x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,W,W);
@@ -20,12 +20,13 @@ const cuad=()=>{raf=0;const n=performance.now();if(g){const k=Math.min(1,(n-g.t)
 const pide=()=>{if(!raf)raf=requestAnimationFrame(cuad)};
 function elige(i,d=1700){if(i==ac)return;an=ac;ac=i;B.forEach((b,j)=>b.setAttribute('aria-pressed',j==i));F.forEach((f,j)=>{f.classList.toggle('on',j==i);f.tabIndex=j==i?0:-1;j==i?f.removeAttribute('aria-hidden'):f.setAttribute('aria-hidden','true')});
  const b=P[i].lo+6;g={t:performance.now(),d:quieto?1:d,a:lo,b:lo+((b-lo+540)%360-180),c:la,f:Math.max(8,Math.min(38,P[i].la-4)),e:0};pide()}
-const sigue=()=>{clearTimeout(tm);if(ve&&!sol&&!quieto)tm=setTimeout(()=>{if(!s.matches(':has(.gll button:hover,.glf a:hover,:focus-visible)'))elige((ac+1)%P.length);sigue()},4200)};
-B.forEach((b,i)=>b.onclick=()=>{sol=1;clearTimeout(tm);elige(i,1200)});
+/* cambia de ciudad cada 4 segundos, siempre: elegir una o girar el globo solo reinicia la cuenta. Espera nada más mientras se arrastra o el cursor está sobre la foto (para poder abrirla) */
+const sigue=()=>{clearTimeout(tm);if(ve&&!quieto)tm=setTimeout(()=>{if(!arr&&!s.matches(':has(.glf a:hover,.glf a:focus-visible)'))elige((ac+1)%P.length);sigue()},4000)};
+B.forEach((b,i)=>b.onclick=()=>{elige(i,1200);sigue()});
 /* girarlo con la mano; en celular el dedo hacia abajo sigue bajando la página */
 cv.onpointerdown=e=>{arr={x:e.clientX,y:e.clientY,lo,la};cv.setPointerCapture(e.pointerId)};
-cv.onpointermove=e=>{if(!arr)return;const k=90/r;if(Math.abs(e.clientX-arr.x)>3){sol=1;clearTimeout(tm);if(g)g.fijo=1}lo=arr.lo-(e.clientX-arr.x)*k;if(e.pointerType=='mouse')la=Math.max(-50,Math.min(70,arr.la+(e.clientY-arr.y)*k));pide()};
-cv.onpointerup=cv.onpointercancel=()=>{arr=null;pide()};
+cv.onpointermove=e=>{if(!arr)return;const k=90/r;if(Math.abs(e.clientX-arr.x)>3){if(g)g.fijo=1}lo=arr.lo-(e.clientX-arr.x)*k;if(e.pointerType=='mouse')la=Math.max(-50,Math.min(70,arr.la+(e.clientY-arr.y)*k));pide()};
+cv.onpointerup=cv.onpointercancel=()=>{arr=null;pide();sigue()};
 mide();new ResizeObserver(()=>{if(cv.clientWidth!=W)mide()}).observe(cv);
 if(quieto||!('IntersectionObserver' in window)){elige(0,1);return}
 new IntersectionObserver(e=>{ve=e[0].isIntersecting;if(ve){if(ac<0)elige(0,2600);sigue()}else clearTimeout(tm)},{threshold:.35}).observe(cv)})();
