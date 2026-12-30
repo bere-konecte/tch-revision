@@ -18,15 +18,15 @@ function pinta(){if(!W)return;const c1=Math.cos(lo*R),s1=Math.sin(lo*R),c2=Math.
  P.forEach((p,i)=>{const a=pr(p.v);if(a[2]<.05)return;const X=m+a[0]*r,Y=m-a[1]*r;x.beginPath();x.arc(X,Y,i==ac?5:2,0,7);x.fillStyle='#000';x.fill();if(i==ac){x.beginPath();x.arc(X,Y,12,0,7);x.lineWidth=1;x.strokeStyle='#000';x.stroke()}});}
 const cuad=()=>{raf=0;const n=performance.now();if(g){const k=Math.min(1,(n-g.t)/g.d),e=k*k*k*(k*(k*6-15)+10);g.e=e;if(!g.fijo){lo=g.a+(g.b-g.a)*e;la=g.c+(g.f-g.c)*e}pinta();if(k<1)raf=requestAnimationFrame(cuad)}else pinta()};
 const pide=()=>{if(!raf)raf=requestAnimationFrame(cuad)};
-function elige(i,d=1700){if(i==ac)return;an=ac;ac=i;B.forEach((b,j)=>b.setAttribute('aria-pressed',j==i));F.forEach((f,j)=>{f.classList.toggle('on',j==i);f.tabIndex=j==i?0:-1;j==i?f.removeAttribute('aria-hidden'):f.setAttribute('aria-hidden','true')});
+function elige(i,d=1000){if(i==ac)return;an=ac;ac=i;B.forEach((b,j)=>b.setAttribute('aria-pressed',j==i));F.forEach((f,j)=>{f.classList.toggle('on',j==i);f.tabIndex=j==i?0:-1;j==i?f.removeAttribute('aria-hidden'):f.setAttribute('aria-hidden','true')});
  const b=P[i].lo+6;g={t:performance.now(),d:quieto?1:d,a:lo,b:lo+((b-lo+540)%360-180),c:la,f:Math.max(8,Math.min(38,P[i].la-4)),e:0};pide()}
-/* cambia de ciudad cada 4 segundos, siempre: elegir una o girar el globo solo reinicia la cuenta. Espera nada más mientras se arrastra o el cursor está sobre la foto (para poder abrirla) */
-const sigue=()=>{clearTimeout(tm);if(ve&&!quieto)tm=setTimeout(()=>{if(!arr&&!s.matches(':has(.glf a:hover,.glf a:focus-visible)'))elige((ac+1)%P.length);sigue()},4000)};
-B.forEach((b,i)=>b.onclick=()=>{elige(i,1200);sigue()});
+/* cambia de ciudad cada 2.5 segundos (la primera vez, a los 1.5), siempre: elegir una o girar el globo solo reinicia la cuenta. Espera nada más mientras se arrastra o el cursor está sobre la foto (para poder abrirla) */
+const sigue=(w=2500)=>{clearTimeout(tm);if(ve&&!quieto)tm=setTimeout(()=>{if(!arr&&!s.matches(':has(.glf a:hover,.glf a:focus-visible)'))elige((ac+1)%P.length);sigue()},w)};
+B.forEach((b,i)=>b.onclick=()=>{elige(i,900);sigue()});
 /* girarlo con la mano; en celular el dedo hacia abajo sigue bajando la página */
 cv.onpointerdown=e=>{arr={x:e.clientX,y:e.clientY,lo,la};cv.setPointerCapture(e.pointerId)};
 cv.onpointermove=e=>{if(!arr)return;const k=90/r;if(Math.abs(e.clientX-arr.x)>3){if(g)g.fijo=1}lo=arr.lo-(e.clientX-arr.x)*k;if(e.pointerType=='mouse')la=Math.max(-50,Math.min(70,arr.la+(e.clientY-arr.y)*k));pide()};
 cv.onpointerup=cv.onpointercancel=()=>{arr=null;pide();sigue()};
 mide();new ResizeObserver(()=>{if(cv.clientWidth!=W)mide()}).observe(cv);
 if(quieto||!('IntersectionObserver' in window)){elige(0,1);return}
-new IntersectionObserver(e=>{ve=e[0].isIntersecting;if(ve){if(ac<0)elige(0,2600);sigue()}else clearTimeout(tm)},{threshold:.35}).observe(cv)})();
+new IntersectionObserver(e=>{ve=e[0].isIntersecting;if(ve){const p=ac<0;if(p)elige(0,900);sigue(p?1500:2500)}else clearTimeout(tm)},{threshold:.35}).observe(cv)})();
