@@ -16,14 +16,16 @@ C.pendiente.t=largo(C.pendiente);
 const libra=(k,cx)=>{const g=Math.max(18,k*34),y=n=>{let q=0;while(n&&n!==ch.offsetParent){q+=n.offsetTop;n=n.offsetParent}return q};let r=-1e9;
  ch.querySelectorAll('h1,.cs2 p,.sv3,.svb3>a').forEach(n=>{if(!n.offsetHeight)return;const R=document.createRange();R.selectNodeContents(n);const c=n.matches('.sv3,a')?n.getBoundingClientRect():R.getBoundingClientRect(),a=(c.left-W/2)/k+cx-30,b=(c.right-W/2)/k+cx+30;let m=1e9;
   for(let i=1;i<SI.length;i++){const[p,q]=[SI[i-1],SI[i]];if(q[0]<a||p[0]>b)continue;const f=X=>p[1]+(q[1]-p[1])*Math.min(1,Math.max(0,(X-p[0])/((q[0]-p[0])||1)));m=Math.min(m,f(a),f(b))}
-  r=Math.max(r,y(n)+n.offsetHeight+g-m*k)});return r};
-let VH=0;
+  r=Math.max(r,y(n)+n.offsetHeight+g-Math.max(m,NIEB)*k)});return r};
+let VH=0;/* v3: la casa manda. CERCA = cuánto se acerca la cámara si hay lugar; NIEB = altura de la foto donde la neblina ya borró la montaña (la máscara está en inicio.css); PISO = lo que se ve debajo de la casa */
+const CERCA=1.5,NIEB=446,PISO=1110;
 function mide(){VH=document.documentElement.clientHeight;if(DI)s.style.removeProperty('--ih');W=v.clientWidth;H=v.clientHeight;
  const y0=ch.offsetTop+ch.offsetHeight+Math.max(14,H*.025);
- let k=Math.max(W/2500,(H-y0)/1121);if(mov&&s.dataset.directo!==undefined)k=Math.max(k,W/1236);let ty=Math.max(H-1406*k,Math.min(y0-285*k,H-1075*k)),m=W/k/2,DM=mov&&s.dataset.directo!==undefined;
- const cx=DM?Math.max(560+m,Math.min(1800-m,1190)):Math.max(m,Math.min(2500-m,mov?1190:1250));
+ let k=Math.max(W/2500,(H-y0)/1121);if(mov&&s.dataset.directo!==undefined)k=Math.max(k,W/1236);let ty=Math.max(H-1406*k,Math.min(y0-285*k,H-1075*k)),m=W/k/2;const DM=mov&&s.dataset.directo!==undefined;
+ let cx=DM?Math.max(560+m,Math.min(1800-m,1190)):Math.max(m,Math.min(2500-m,mov?1190:1250));
  /* si no caben texto y casa, la portada crece: el texto nunca queda sobre la montaña */
- if(DI){ty=Math.max(ty,libra(k,cx));const h=Math.ceil(ty+1075*k);if(h>H){s.style.setProperty('--ih',h+'px');H=v.clientHeight}ty=Math.max(ty,H-1406*k)}
+ if(DI&&!mov&&CERCA>1){const k0=k;for(let z=CERCA;z>1;z-=.02){const q=k0*z,n=W/q/2,x0=Math.max(n,Math.min(2500-n,1400)),y1=libra(q,x0);if(y1+PISO*q<=H||z<=1.02){k=q;cx=x0;ty=Math.max(H-1406*q,y1);break}}}
+ if(DI){ty=Math.max(ty,libra(k,cx));const h=Math.ceil(ty+1062*k);if(h>H){s.style.setProperty('--ih',h+'px');H=v.clientHeight}ty=Math.max(ty,H-1406*k)}
  F={k,cx,ty};D=Math.min(devicePixelRatio||1,2.5,Math.sqrt(6.5e6/(W*H)));cv.width=W*D;cv.height=H*D;
  for(const n in IM)IM[n].i.style.width=IM[n].w*k+'px';
  Q0=W<700?.58:W<1100?.42:.32;
@@ -44,7 +46,7 @@ const mezcla=k=>`rgb(${[250,249,247].map((a,i)=>Math.round(mz(a,[238,237,235][i]
 function pinta(t){c=cam(t);x.setTransform(D,0,0,D,0,0);x.imageSmoothingQuality='high';x.fillStyle=PAPEL;x.fillRect(0,0,W,H);
  const cerca=c.q<1;x.save();if(cerca){const w=W*c.q,h=H*c.q,l=(W-w)/2,o=H*mz(.46,.5,c.h)-h/2;x.globalAlpha=on(t,.1,.9);x.fillStyle=mezcla(c.h);x.fillRect(l,o,w,h);x.globalAlpha=1;x.beginPath();x.rect(l,o,w,h);x.clip()}
  x.strokeStyle='#000';x.lineJoin='round';
- const pa=on(t,7.6,10);
+ const pa=on(t,7.6,10);if(DI)cv.style.opacity=pa>0?1-on(t,7.6,8.7):'';
  if(pa<1){
  /* 1. el terreno */
  linea(SI,on(t,.5,2.7));linea(C.pendiente,on(t,1.1,3.2));
