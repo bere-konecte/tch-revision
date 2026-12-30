@@ -5,7 +5,7 @@ const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const u=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),e=(t,a,b)=>{const k=u(t,a,b);return k*k*k*(k*(k*6-15)+10)},sal=(t,a,b)=>{let k=1-Math.pow(1-u(t,a,b),2);return k*k*(3-2*k)},on=(t,a,b)=>.5-Math.cos(Math.PI*u(t,a,b))/2,mz=(a,b,k)=>a+(b-a)*k;
 /* imágenes */
 const mov=innerWidth<=700,IM={};/* cada foto es una capa propia: la tarjeta gráfica la mueve y la funde sin repintar */
-const pide=(n,f,x0,w)=>{const i=new Image,q=IM[n]={i,ok:false,x0,w};i.alt='';i.decoding='async';i.className='i3l';i.src=B.dataset.m+f+'.webp?v='+B.dataset.v;v.insertBefore(i,v.querySelector('.i3n8c'));const ya=()=>{q.ok=true};(i.decode?i.decode():new Promise((a,b)=>{i.onload=a;i.onerror=b})).then(ya,ya)};
+const pide=(n,f,x0,w)=>{const i=new Image,q=IM[n]={i,ok:false,x0,w};i.alt='';i.decoding='async';i.className='i3l';i.src=B.dataset.m+f+'.webp?v='+B.dataset.v;v.insertBefore(i,v.querySelector('.i3n8c')||v.querySelector('.i3f'));const ya=()=>{q.ok=true};(i.decode?i.decode():new Promise((a,b)=>{i.onload=a;i.onerror=b})).then(ya,ya)};
 let fin=false,W,H,D,F,Q0;
 const largo=p=>{let l=0;p.l=[0];for(let i=1;i<p.length;i++)p.l.push(l+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return l};
 const SI=[[-700,470],[-260,452],...C.sierra,[2760,372],[3200,430]];SI.t=largo(SI);
@@ -18,7 +18,7 @@ function mide(){W=v.clientWidth;H=v.clientHeight;D=Math.min(devicePixelRatio||1,
  F={k,cx:Math.max(m,Math.min(2500-m,mov?1190:1250)),ty};
  for(const n in IM)IM[n].i.style.width=IM[n].w*k+'px';
  Q0=W<700?.58:W<1100?.42:.32;
- const tz=s.querySelector('.i3n8');tz.style.cssText+=`;left:${W/2-F.cx*k}px;top:${ty}px;width:${2500*k}px;height:${1406*k}px`}
+ const tz=s.querySelector('.i3n8');if(tz)tz.style.cssText+=`;left:${W/2-F.cx*k}px;top:${ty}px;width:${2500*k}px;height:${1406*k}px`}
 /* un solo gesto: la hoja se abre hasta ser la pantalla y la cámara termina de asentarse sin detenerse */
 const hoja=t=>mz(Q0,1,e(t,2.2,4.5));
 function cam(t){const q=hoja(t),z=mz(1.15,1,on(t,2.6,10.2)),k=F.k*z,ty=F.ty+960*(F.k-k),h=(q-Q0)/(1-Q0);return{k:k*q,tx:(W/2-F.cx*k)*q+W*(1-q)/2,ty:ty*q+H*mz(.46,.5,h)-H*q/2,q,h}}
@@ -63,7 +63,7 @@ let t=0,ant=0,raf=0,t00=0;
 function paso(n){const d=Math.min(.05,(n-ant)/1000||0);ant=n;const listas=IM.piedra.ok&&IM.casa.ok&&IM.p.ok,falta=(t<=.05&&!listas&&n-t00<1500)||(t>6.2&&!(IM.piedra.ok&&IM.casa.ok))||(t>7.5&&!IM.p.ok);if(!falta)t+=d;pinta(Math.min(t,FIN));
  fr.forEach((p,i)=>p.classList.toggle('on',t>FR[i][0]&&t<FR[i][1]));if(t>ABRE&&B.classList.contains('i3on'))abre();if(t<FIN)raf=requestAnimationFrame(paso);else fin=true}
 /* la foto de la tarde se pide cuando el intro ya terminó */
-const tarde=()=>{const i=s.querySelector('.i3n8');if(i.dataset.src){i.src=i.dataset.src;delete i.dataset.src}};
+const tarde=()=>{const i=s.querySelector('.i3n8');if(i&&i.dataset.src){i.src=i.dataset.src;delete i.dataset.src}};
 function abre(){setTimeout(tarde,fin?0:FIN*1000-ABRE*1000+200);B.classList.remove('i3on');try{sessionStorage.i3=1}catch(_){}}
 function salta(){if(!B.classList.contains('i3on'))return;cancelAnimationFrame(raf);fr.forEach(p=>p.classList.remove('on'));v.classList.add('va');setTimeout(()=>{t=FIN;fin=true;pinta(FIN);v.classList.remove('va');abre()},420)}
 function corre(){fin=false;t=0;t00=ant=performance.now();B.classList.add('i3on');cancelAnimationFrame(raf);raf=requestAnimationFrame(paso)}
@@ -75,6 +75,6 @@ if(quieto||visto||location.hash){t=FIN;fin=true;pinta(FIN);abre()}else{scrollTo(
 /* al bajar: la casa se queda, el título se va, cae la tarde y los textos pasan encima */
 const no=s.querySelector('.i3n8c'),pies=s.querySelectorAll('.i3c,.i3r');let pend=0;
 const baja=()=>{pend=0;const y=scrollY,b=ch.offsetTop+ch.offsetHeight;if(y>s.offsetHeight)return;const k=on(y,b*.45,b*.45+H*.5);no.style.opacity=k;no.style.visibility=k?'visible':'hidden';if(B.classList.contains('i3on'))return;ch.style.opacity=y>4?1-u(y,b*.2,b*.75):'';pies.forEach(p=>{p.style.opacity=y>4?1-u(y,H*.1,H*.4):'';p.style.pointerEvents=y>H*.3?'none':''})};
-addEventListener('scroll',()=>{pend=pend||requestAnimationFrame(baja)},{passive:true});baja();
+if(no){addEventListener('scroll',()=>{pend=pend||requestAnimationFrame(baja)},{passive:true});baja()}
 window.I3={ver:q=>{cancelAnimationFrame(raf);t=q;pinta(q);fr.forEach((p,i)=>p.classList.toggle('on',q>FR[i][0]&&q<FR[i][1]));B.classList.toggle('i3on',q<=ABRE)}};
 })();
