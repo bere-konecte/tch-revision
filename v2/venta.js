@@ -50,3 +50,4 @@ $$('.pz2').forEach(z=>{const L=$$('.dw path',z),B2=$$('.pzb button',z),im=$$('.c
   ts=[setTimeout(()=>ve(0),T-350),setTimeout(()=>ve(1),T+950)]},{threshold:.5}).observe($('.dw',z))});
 /* celular: el rótulo de la portada se aparta mientras pasan los textos de los socios */
 {const f=$('.i3 .firma'),v=$('.i3v');if(f&&v&&'IntersectionObserver' in window)new IntersectionObserver(e=>v.classList.toggle('fv2',e[0].isIntersecting),{rootMargin:'0px 0px -5% 0px'}).observe(f)}
+;(()=>{const h=document.querySelector('.hd');if(!h)return;const f=()=>{h.classList.toggle('hdf',scrollY>8);h.classList.toggle('hdb',scrollY>innerHeight*.8)};addEventListener('scroll',f,{passive:true});f()})();
